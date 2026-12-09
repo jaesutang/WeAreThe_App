@@ -1,0 +1,9 @@
+{
+  "name": "WeAreThe",
+  "description": "A comprehensive fitness app with 3D character integration, indoor gym connectivity, and outdoor GPS tracking.",
+  "requestFramePermissions": [
+    "geolocation",
+    "camera"
+  ],
+  "majorCapabilities": []
+}

@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+  .animate-pop-1 {
+    animation: pop-1 4s infinite;
+  }
+  .animate-pop-2 {
+    animation: pop-2 4s infinite;
+  }
+}
+
+@keyframes pop-1 {
+  0%, 40% { transform: scale(1); opacity: 1; }
+  45%, 50% { transform: scale(0.5); opacity: 0; }
+  50.1%, 95% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pop-2 {
+  0%, 45% { transform: scale(0.5); opacity: 0; }
+  50%, 90% { transform: scale(1); opacity: 1; }
+  95%, 100% { transform: scale(0.5); opacity: 0; }
+}
+
+.bubble-orange::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px 6px 0;
+  border-style: solid;
+  border-color: #ff6600 transparent transparent transparent;
+}
+
+.bubble-white::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px 6px 0;
+  border-style: solid;
+  border-color: white transparent transparent transparent;
+}

@@ -1,0 +1,151 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and fitness summary.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "nickname": { "type": "string", "description": "Unique nickname (No Korean)." },
+        "gender": { "type": "string", "enum": ["Male", "Female", "Other"] },
+        "crewId": { "type": ["string", "null"] },
+        "total_indoor_dist": { "type": "number" },
+        "total_outdoor_dist": { "type": "number" },
+        "character_config": {
+          "type": "object",
+          "properties": {
+            "shape": { "type": "string", "enum": ["Box", "Sphere"] }
+          }
+        },
+        "followers": { "type": "array", "items": { "type": "string" } },
+        "following": { "type": "array", "items": { "type": "string" } },
+        "avatarType": { "type": "string", "enum": ["male", "female"] },
+        "profileImageUrl": { "type": "string" }
+      },
+      "required": ["uid", "nickname", "gender", "total_indoor_dist", "total_outdoor_dist", "character_config", "followers", "following"]
+    },
+    "Crew": {
+      "title": "Crew",
+      "description": "Private fitness crew.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Unique crew name." },
+        "region": { "type": "string" },
+        "leaderUid": { "type": "string" },
+        "memberUids": { "type": "array", "items": { "type": "string" } },
+        "applicantUids": { "type": "array", "items": { "type": "string" } },
+        "profileImageUrl": { "type": "string", "description": "URL of the crew profile image." }
+      },
+      "required": ["name", "region", "leaderUid", "memberUids", "applicantUids"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Feed post.",
+      "type": "object",
+      "properties": {
+        "visibility": { "type": "string", "enum": ["social", "crew"] },
+        "crewId": { "type": ["string", "null"] },
+        "authorUid": { "type": "string" },
+        "authorNickname": { "type": "string" },
+        "content": { "type": "string" },
+        "runData": { "type": "object", "properties": { "distance": { "type": "number" }, "type": { "type": "string" } } },
+        "likesCount": { "type": "number" },
+        "comments": { "type": "array", "items": { "type": "object" } },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["visibility", "authorUid", "authorNickname", "content", "likesCount", "comments", "timestamp"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app notification for likes and comments.",
+      "type": "object",
+      "properties": {
+        "recipientUid": { "type": "string" },
+        "senderUid": { "type": "string" },
+        "senderNickname": { "type": "string" },
+        "type": { "type": "string", "enum": ["like", "comment", "follow", "kick"] },
+        "postId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientUid", "senderUid", "senderNickname", "type", "postId", "read", "timestamp"]
+    },
+    "OutdoorRun": {
+      "title": "OutdoorRun",
+      "description": "GPS tracked outdoor run session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "routeCoordinates": { "type": "array", "items": { "type": "object" } },
+        "distance": { "type": "number" },
+        "avgSpeed": { "type": "string" },
+        "duration": { "type": "number" },
+        "mapName": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "distance", "avgSpeed", "duration", "timestamp"]
+    },
+    "IndoorRun": {
+      "title": "IndoorRun",
+      "description": "Machine synced indoor run session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "distance": { "type": "number" },
+        "duration": { "type": "number" },
+        "avgPace": { "type": "string" },
+        "mapName": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "distance", "duration", "timestamp"]
+    },
+    "Room": {
+      "title": "Room",
+      "description": "Multiplayer run lobby.",
+      "type": "object",
+      "properties": {
+        "crewId": { "type": "string" },
+        "hostUid": { "type": "string" },
+        "hostNickname": { "type": "string" },
+        "type": { "type": "string", "enum": ["Indoor", "Outdoor"] },
+        "status": { "type": "string", "enum": ["Lobby", "Running", "Finished"] },
+        "memberUids": { "type": "array", "items": { "type": "string" } },
+        "readyUids": { "type": "array", "items": { "type": "string" } },
+        "hostLocation": { "type": "object", "properties": { "lat": { "type": "number" }, "lng": { "type": "number" } } },
+        "hostSpeed": { "type": "number" },
+        "hostDistance": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["crewId", "hostUid", "hostNickname", "type", "status", "memberUids", "readyUids", "timestamp"]
+    },
+    "ActiveSession": {
+      "title": "ActiveSession",
+      "description": "Live running status of a user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "nickname": { "type": "string" },
+        "location": { "type": "array", "items": { "type": "number" } },
+        "speed": { "type": "number" },
+        "pace": { "type": "string" },
+        "isIndoor": { "type": "boolean" },
+        "sharedWithCrewIds": { "type": "array", "items": { "type": "string" } },
+        "sharedWithUserUids": { "type": "array", "items": { "type": "string" } },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "nickname", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "User", "description": "User profiles." },
+    "/crews/{crewId}": { "schema": "Crew", "description": "Crews." },
+    "/posts/{postId}": { "schema": "Post", "description": "Crew posts." },
+    "/notifications/{notificationId}": { "schema": "Notification", "description": "User notifications." },
+    "/runs_outdoor/{runId}": { "schema": "OutdoorRun", "description": "Outdoor run history." },
+    "/runs_indoor/{runId}": { "schema": "IndoorRun", "description": "Indoor run history." },
+    "/nicknames/{nickname}": { "schema": "object", "description": "Unique nickname index." },
+    "/crewNames/{crewName}": { "schema": "object", "description": "Unique crew name index." },
+    "/rooms/{roomId}": { "schema": "Room", "description": "Lobby rooms." },
+    "/active_sessions/{userId}": { "schema": "ActiveSession", "description": "Live status." }
+  }
+}
