@@ -24,6 +24,7 @@ function RootNavigator() {
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="running/active" options={{ gestureEnabled: false }} />
           <Stack.Screen name="running/summary" options={{ gestureEnabled: false }} />
+          <Stack.Screen name="running/indoor" options={{ presentation: 'fullScreenModal' }} />
           <Stack.Screen
             name="crew/create"
             options={{ presentation: 'modal', headerShown: true, title: '크루 만들기' }}

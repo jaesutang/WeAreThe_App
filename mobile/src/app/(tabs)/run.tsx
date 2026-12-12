@@ -78,7 +78,14 @@ export default function RunTab() {
                 accessibilityRole="button"
                 onPress={start}
                 style={({ pressed }) => [styles.startButton, pressed && { opacity: 0.8 }]}>
-                <ThemedText style={styles.startText}>런닝 시작</ThemedText>
+                <ThemedText style={styles.startText}>실외 런닝 시작</ThemedText>
+              </Pressable>
+
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => router.push('/running/indoor')}
+                style={({ pressed }) => [styles.indoorButton, pressed && { opacity: 0.8 }]}>
+                <ThemedText style={styles.indoorText}>실내 런닝 (QR 연동)</ThemedText>
               </Pressable>
 
               <ThemedText type="subtitle" style={styles.sectionTitle}>
@@ -140,6 +147,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   startText: { color: '#ffffff', fontSize: 20, fontWeight: '700' },
+  indoorButton: {
+    height: 56,
+    borderRadius: 28,
+    borderWidth: 2,
+    borderColor: '#ff6600',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  indoorText: { color: '#ff6600', fontSize: 18, fontWeight: '700' },
   sectionTitle: { marginTop: Spacing.three },
   runRow: {
     flexDirection: 'row',
