@@ -24,6 +24,27 @@ function RootNavigator() {
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="running/active" options={{ gestureEnabled: false }} />
           <Stack.Screen name="running/summary" options={{ gestureEnabled: false }} />
+          <Stack.Screen
+            name="crew/create"
+            options={{ presentation: 'modal', headerShown: true, title: '크루 만들기' }}
+          />
+          <Stack.Screen
+            name="crew/search"
+            options={{ presentation: 'modal', headerShown: true, title: '크루 검색' }}
+          />
+          <Stack.Screen name="crew/[id]/index" />
+          <Stack.Screen
+            name="crew/[id]/members"
+            options={{ headerShown: true, title: '멤버', headerBackTitle: '크루' }}
+          />
+          <Stack.Screen
+            name="crew/[id]/records"
+            options={{ headerShown: true, title: '크루 기록', headerBackTitle: '크루' }}
+          />
+          <Stack.Screen
+            name="crew/[id]/settings"
+            options={{ headerShown: true, title: '크루 설정', headerBackTitle: '크루' }}
+          />
         </Stack.Protected>
         <Stack.Protected guard={!user}>
           <Stack.Screen name="login" />

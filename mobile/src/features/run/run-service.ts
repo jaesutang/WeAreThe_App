@@ -50,11 +50,13 @@ export async function beginLiveSession({ uid, userData, sharedCrewIds }: LiveSes
     location: null,
   });
 
+  // Crew maps (web and mobile) show users whose activeRunStatus is 'solo' or
+  // 'crew' at users/{uid}.lastLocation, so only set those when sharing.
+  const sharing = sharedCrewIds.length > 0;
   if (userData) {
     await updateDoc(doc(db, 'users', uid), {
       isRunning: true,
-      // As in the web app, crew members only see the run if the user enabled sharing.
-      ...(userData.notificationsEnabled ? { activeRunStatus: 'solo' } : {}),
+      activeRunStatus: sharing ? 'solo' : 'offline',
     });
   }
 
@@ -74,7 +76,7 @@ export async function beginLiveSession({ uid, userData, sharedCrewIds }: LiveSes
       pace: run.currentPace,
       status: run.status === 'paused' ? 'paused' : 'running',
     }).catch(() => {});
-    if (userData) {
+    if (userData && sharing) {
       updateDoc(doc(db, 'users', uid), {
         lastLocation: location,
         currentPace: run.currentPace,

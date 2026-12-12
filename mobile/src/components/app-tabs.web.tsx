@@ -28,6 +28,9 @@ export default function AppTabs() {
           <TabTrigger name="run" href="/run" asChild>
             <TabButton>런닝</TabButton>
           </TabTrigger>
+          <TabTrigger name="crew" href="/crew" asChild>
+            <TabButton>크루</TabButton>
+          </TabTrigger>
           <TabTrigger name="character" href="/character" asChild>
             <TabButton>캐릭터</TabButton>
           </TabTrigger>

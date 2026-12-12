@@ -34,6 +34,15 @@ export default function AppTabs() {
         />
       </NativeTabs.Trigger>
 
+      <NativeTabs.Trigger name="crew">
+        <NativeTabs.Trigger.Label>크루</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          sf="person.3.fill"
+          src={require('@/assets/images/tabIcons/explore.png')}
+          renderingMode="template"
+        />
+      </NativeTabs.Trigger>
+
       <NativeTabs.Trigger name="character">
         <NativeTabs.Trigger.Label>캐릭터</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
