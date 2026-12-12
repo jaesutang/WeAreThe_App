@@ -1,6 +1,7 @@
 import {
   createUserWithEmailAndPassword,
   onAuthStateChanged,
+  sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signOut as firebaseSignOut,
   type User,
@@ -23,6 +24,7 @@ interface AuthContextValue {
   signInWithEmail: (email: string, password: string) => Promise<void>;
   signUpWithEmail: (email: string, password: string) => Promise<void>;
   signInWithGoogle: () => Promise<void>;
+  sendPasswordReset: (email: string) => Promise<void>;
   signOut: () => Promise<void>;
 }
 
@@ -75,6 +77,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     signInWithGoogle: async () => {
       await signInWithGoogle();
     },
+    sendPasswordReset: async (email) => {
+      await sendPasswordResetEmail(auth, email.trim());
+    },
     signOut: async () => {
       if (uid) {
         // Same as the web app: stop showing this user as running on crew maps.
@@ -115,6 +120,8 @@ export function authErrorMessage(error: unknown): string {
       return '이메일 로그인이 Firebase에서 꺼져 있습니다.';
     case 'auth/network-request-failed':
       return '네트워크 연결을 확인해 주세요.';
+    case 'auth/missing-email':
+      return '이메일을 입력해 주세요.';
     case 'auth/too-many-requests':
       return '시도가 너무 많습니다. 잠시 후 다시 시도해 주세요.';
     default:

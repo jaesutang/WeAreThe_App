@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   ActivityIndicator,
+  Alert,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -21,7 +22,7 @@ type Mode = 'signIn' | 'signUp';
 
 export default function LoginScreen() {
   const theme = useTheme();
-  const { signInWithEmail, signUpWithEmail, signInWithGoogle } = useAuth();
+  const { signInWithEmail, signUpWithEmail, signInWithGoogle, sendPasswordReset } = useAuth();
   const [mode, setMode] = useState<Mode>('signIn');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -45,6 +46,20 @@ export default function LoginScreen() {
     run(() =>
       mode === 'signIn' ? signInWithEmail(email, password) : signUpWithEmail(email, password),
     );
+
+  const resetPassword = () => {
+    if (!email.trim()) {
+      setError('비밀번호를 재설정할 이메일을 먼저 입력해 주세요.');
+      return;
+    }
+    run(async () => {
+      await sendPasswordReset(email);
+      Alert.alert(
+        '메일을 보냈습니다',
+        `${email.trim()}로 비밀번호 재설정 링크를 보냈습니다. Google로 가입한 계정도 이 방법으로 비밀번호를 만들 수 있습니다.`,
+      );
+    });
+  };
 
   const inputStyle = [
     styles.input,
@@ -128,6 +143,14 @@ export default function LoginScreen() {
               </ThemedText>
             )}
           </Pressable>
+
+          {mode === 'signIn' && (
+            <Pressable accessibilityRole="button" disabled={busy} onPress={resetPassword}>
+              <ThemedText type="small" themeColor="textSecondary" style={styles.switchMode}>
+                비밀번호를 잊으셨나요?
+              </ThemedText>
+            </Pressable>
+          )}
 
           <Pressable
             accessibilityRole="button"
