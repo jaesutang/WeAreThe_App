@@ -4,6 +4,8 @@ import { useColorScheme } from 'react-native';
 
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
 import { AuthProvider, useAuth } from '@/lib/auth';
+// Registers the background location task at startup (see location-source.ts).
+import '@/features/run/location-source';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -20,6 +22,8 @@ function RootNavigator() {
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Protected guard={!!user}>
           <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="running/active" options={{ gestureEnabled: false }} />
+          <Stack.Screen name="running/summary" options={{ gestureEnabled: false }} />
         </Stack.Protected>
         <Stack.Protected guard={!user}>
           <Stack.Screen name="login" />
