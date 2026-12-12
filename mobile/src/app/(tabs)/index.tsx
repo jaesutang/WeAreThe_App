@@ -49,7 +49,10 @@ export default function HomeScreen() {
               <BigStat value={totals.outdoor.toFixed(2)} unit="km" label="실외 총주행거리" size={32} />
               <BigStat value={totals.indoor.toFixed(2)} unit="km" label="실내 총주행거리" size={32} />
             </View>
-            <BigStat value={totals.avgPace} unit="/km" label="평균 페이스" size={40} color={BLUE} />
+            <View style={styles.statRow}>
+              <BigStat value={totals.avgDistance.toFixed(2)} unit="km" label="평균 주행거리" size={32} color={BLUE} />
+              <BigStat value={totals.avgPace} unit="/km" label="평균 페이스" size={32} color={BLUE} />
+            </View>
           </View>
 
           <ThemedText type="subtitle" style={styles.sectionTitle}>

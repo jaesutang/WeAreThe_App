@@ -81,6 +81,7 @@ export function useMyRuns() {
       total,
       outdoor,
       indoor,
+      avgDistance: runs.length > 0 ? total / runs.length : 0,
       avgPace: total > 0 ? formatPace(seconds / 60 / total) : ZERO_PACE,
     };
   }, [runs]);
