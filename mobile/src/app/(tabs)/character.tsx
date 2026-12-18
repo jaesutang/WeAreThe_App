@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { BottomTabInset, Spacing } from '@/constants/theme';
+import { AVATAR_COLORS, DEFAULT_AVATAR_COLOR } from '@/constants/avatar-colors';
 import { CharacterViewer } from '@/features/character/character-viewer';
 import { useAuth } from '@/lib/auth';
 import { db } from '@/lib/firebase';
@@ -35,12 +36,14 @@ const DEFAULT_CONFIG: CharacterConfig = {
 export default function CharacterScreen() {
   const { user, userData } = useAuth();
   const [config, setConfig] = useState<CharacterConfig>(DEFAULT_CONFIG);
+  const [color, setColor] = useState(DEFAULT_AVATAR_COLOR);
   const [initialized, setInitialized] = useState(false);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (initialized || !userData) return;
     setConfig({ ...DEFAULT_CONFIG, ...pickConfig(userData.character_config) });
+    setColor(userData.avatar_color ?? DEFAULT_AVATAR_COLOR);
     setInitialized(true);
   }, [userData, initialized]);
 
@@ -52,7 +55,7 @@ export default function CharacterScreen() {
     }
     setSaving(true);
     try {
-      await updateDoc(doc(db, 'users', user.uid), { character_config: config });
+      await updateDoc(doc(db, 'users', user.uid), { character_config: config, avatar_color: color });
       Alert.alert('저장 완료', '캐릭터 커스텀이 저장되었습니다!');
     } catch (error) {
       console.error('Failed to save character', error);
@@ -65,7 +68,7 @@ export default function CharacterScreen() {
   return (
     <ThemedView style={styles.container}>
       <View style={styles.viewerArea}>
-        <CharacterViewer interactive style={styles.viewer} />
+        <CharacterViewer interactive tint={color} style={styles.viewer} />
         <SafeAreaView edges={['top']} style={styles.title} pointerEvents="none">
           <ThemedText style={styles.titleText}>Character</ThemedText>
           <ThemedText type="small" themeColor="textSecondary">
@@ -99,6 +102,27 @@ export default function CharacterScreen() {
             </ScrollView>
           </View>
         ))}
+
+        <View style={styles.part}>
+          <ThemedText type="small" themeColor="textSecondary">
+            러너 컬러 (지도에 표시됩니다)
+          </ThemedText>
+          <View style={styles.swatches}>
+            {AVATAR_COLORS.map((option) => {
+              const selected = color === option.value;
+              return (
+                <Pressable
+                  key={option.value}
+                  accessibilityRole="button"
+                  accessibilityLabel={option.label}
+                  accessibilityState={{ selected }}
+                  onPress={() => setColor(option.value)}
+                  style={[styles.swatch, { backgroundColor: option.value }, selected && styles.swatchSelected]}
+                />
+              );
+            })}
+          </View>
+        </View>
 
         <Pressable
           accessibilityRole="button"
@@ -144,6 +168,9 @@ const styles = StyleSheet.create({
   },
   part: { gap: Spacing.two },
   chips: { gap: Spacing.two },
+  swatches: { flexDirection: 'row', gap: Spacing.three, paddingVertical: Spacing.one },
+  swatch: { width: 40, height: 40, borderRadius: 20, borderWidth: 2, borderColor: 'transparent' },
+  swatchSelected: { borderColor: '#ffffff' },
   chip: {
     paddingHorizontal: Spacing.four,
     paddingVertical: Spacing.two + 2,

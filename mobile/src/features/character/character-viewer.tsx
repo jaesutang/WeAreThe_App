@@ -13,12 +13,14 @@ interface Props {
   src?: string;
   /** Let the user rotate and zoom the model. Turn off inside scroll views. */
   interactive?: boolean;
+  /** Hex colour applied to the model's base colour. */
+  tint?: string;
   style?: StyleProp<ViewStyle>;
 }
 
 const escapeAttr = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
-function html(src: string, interactive: boolean) {
+function html(src: string, interactive: boolean, tint?: string) {
   return `<!doctype html>
 <html>
 <head>
@@ -40,7 +42,17 @@ function html(src: string, interactive: boolean) {
   shadow-intensity="1"
   interaction-prompt="none"></model-viewer>
 <script>
-  document.querySelector('model-viewer').addEventListener('load', function () {
+  var viewer = document.querySelector('model-viewer');
+  var tint = ${tint ? JSON.stringify(tint) : 'null'};
+  viewer.addEventListener('load', function () {
+    if (tint) {
+      var r = parseInt(tint.slice(1, 3), 16) / 255;
+      var g = parseInt(tint.slice(3, 5), 16) / 255;
+      var b = parseInt(tint.slice(5, 7), 16) / 255;
+      viewer.model.materials.forEach(function (m) {
+        m.pbrMetallicRoughness.setBaseColorFactor([r, g, b, 1]);
+      });
+    }
     window.ReactNativeWebView && window.ReactNativeWebView.postMessage('loaded');
   });
 </script>
@@ -52,14 +64,14 @@ function html(src: string, interactive: boolean) {
  * 3D character rendered by Google's <model-viewer> in a WebView, matching the
  * web app's character viewer (auto-rotate, idle animation).
  */
-export function CharacterViewer({ src = DEFAULT_CHARACTER_MODEL, interactive = false, style }: Props) {
+export function CharacterViewer({ src = DEFAULT_CHARACTER_MODEL, interactive = false, tint, style }: Props) {
   const [loaded, setLoaded] = useState(false);
 
   return (
     <View style={[styles.container, style]}>
       <WebView
         originWhitelist={['*']}
-        source={{ html: html(src, interactive), baseUrl: 'https://localhost/' }}
+        source={{ html: html(src, interactive, tint), baseUrl: 'https://localhost/' }}
         style={styles.webview}
         containerStyle={styles.webview}
         scrollEnabled={false}

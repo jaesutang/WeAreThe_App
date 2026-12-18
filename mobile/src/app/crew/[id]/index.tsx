@@ -103,7 +103,7 @@ export default function CrewDetailScreen() {
             coordinate={{ latitude: m.lastLocation[0], longitude: m.lastLocation[1] }}
             anchor={{ x: 0.5, y: 1 }}
             onPress={() => focus(m.lastLocation[0], m.lastLocation[1])}>
-            <View style={styles.bubble}>
+            <View style={[styles.bubble, { backgroundColor: m.avatar_color ?? ORANGE }]}>
               <ThemedText style={styles.bubbleName}>{m.nickname}</ThemedText>
               {m.currentPace && m.currentPace !== ZERO_PACE ? (
                 <ThemedText style={styles.bubblePace}>{m.currentPace}/km</ThemedText>

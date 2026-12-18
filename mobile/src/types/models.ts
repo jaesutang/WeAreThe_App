@@ -26,6 +26,8 @@ export interface UserData {
   total_outdoor_dist: number;
   total_duration?: number;
   character_config?: CharacterConfig;
+  /** Hex colour used for this runner on the map and tinting the 3D model. */
+  avatar_color?: string;
   locationSharingSettings?: Record<string, string[]>;
   followers: string[];
   following: string[];

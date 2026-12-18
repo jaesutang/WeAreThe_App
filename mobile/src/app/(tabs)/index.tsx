@@ -38,7 +38,7 @@ export default function HomeScreen() {
 
         <ScrollView contentContainerStyle={styles.scroll}>
           <View style={styles.heroFrame}>
-            <CharacterViewer style={styles.hero} />
+            <CharacterViewer tint={userData?.avatar_color} style={styles.hero} />
           </View>
 
           <ThemedText style={styles.nickname}>{userData?.nickname ?? 'Runner'}</ThemedText>
