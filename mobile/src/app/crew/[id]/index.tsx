@@ -2,13 +2,14 @@ import * as Location from 'expo-location';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import MapView, { Marker } from 'react-native-maps';
+import MapView from 'react-native-maps';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
 import { Button, CrewAvatar, GREEN, MemberBadge, ORANGE } from '@/features/crew/crew-ui';
+import { SmoothMarker } from '@/features/crew/smooth-marker';
 import { isRunningNow, useCrew, useCrewMembers } from '@/features/crew/use-crews';
 import { ZERO_PACE } from '@/features/run/geo';
 import { useAuth } from '@/lib/auth';
@@ -98,10 +99,10 @@ export default function CrewDetailScreen() {
         pitchEnabled={false}
         toolbarEnabled={false}>
         {running.map((m) => (
-          <Marker
+          <SmoothMarker
             key={m.uid}
-            coordinate={{ latitude: m.lastLocation[0], longitude: m.lastLocation[1] }}
-            anchor={{ x: 0.5, y: 1 }}
+            latitude={m.lastLocation[0]}
+            longitude={m.lastLocation[1]}
             onPress={() => focus(m.lastLocation[0], m.lastLocation[1])}>
             <View style={[styles.bubble, { backgroundColor: m.avatar_color ?? ORANGE }]}>
               <ThemedText style={styles.bubbleName}>{m.nickname}</ThemedText>
@@ -109,7 +110,7 @@ export default function CrewDetailScreen() {
                 <ThemedText style={styles.bubblePace}>{m.currentPace}/km</ThemedText>
               ) : null}
             </View>
-          </Marker>
+          </SmoothMarker>
         ))}
       </MapView>
 

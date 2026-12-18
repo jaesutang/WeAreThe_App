@@ -6,6 +6,8 @@ import type { LatLngPoint } from './geo';
 
 const ROUTE_COLOR = '#ff6600';
 const CLOSE_ZOOM = { latitudeDelta: 0.005, longitudeDelta: 0.005 };
+/** Matches the 1 s GPS interval in location-source. */
+const FOLLOW_GLIDE_MS = 1000;
 
 interface Props {
   route: LatLngPoint[];
@@ -24,9 +26,12 @@ export function RunMap({ route, follow, style }: Props) {
 
   useEffect(() => {
     if (followLat == null || followLng == null) return;
-    mapRef.current?.animateToRegion(
-      { latitude: followLat, longitude: followLng, ...CLOSE_ZOOM },
-      500,
+    // GPS fixes arrive about once a second. Gliding the centre for the same
+    // time keeps the map moving instead of stopping between fixes, and
+    // animateCamera keeps whatever zoom the runner has pinched to.
+    mapRef.current?.animateCamera(
+      { center: { latitude: followLat, longitude: followLng } },
+      { duration: FOLLOW_GLIDE_MS },
     );
   }, [followLat, followLng]);
 
@@ -37,6 +42,13 @@ export function RunMap({ route, follow, style }: Props) {
       animated: false,
     });
   };
+
+  // The tracker only keeps a point every few seconds (to filter GPS noise), so
+  // draw a live tail from the last kept point to the current position. It is
+  // display only; distance still comes from the filtered route.
+  const last = route[route.length - 1];
+  const line =
+    follow && last && (follow.lat !== last.lat || follow.lng !== last.lng) ? [...route, follow] : route;
 
   const start = follow ?? route[0];
   return (
@@ -49,8 +61,8 @@ export function RunMap({ route, follow, style }: Props) {
       userInterfaceStyle={scheme === 'dark' ? 'dark' : 'light'}
       pitchEnabled={false}
       toolbarEnabled={false}>
-      {route.length >= 2 && (
-        <Polyline coordinates={route.map(toCoord)} strokeColor={ROUTE_COLOR} strokeWidth={5} />
+      {line.length >= 2 && (
+        <Polyline coordinates={line.map(toCoord)} strokeColor={ROUTE_COLOR} strokeWidth={5} />
       )}
     </MapView>
   );
